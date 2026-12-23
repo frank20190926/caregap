@@ -12,7 +12,7 @@
     complete:'All listings adopted. The ledger includes settled care only.',
     active: 'AUXILIARY reference from an exploratory backtest. The full reserve stays in place.'
   };
-  const upperRisk = {5:['35.2%','27.0%'], 10:['50.6%','39.7%'], 20:['57.8%','44.0%']};
+  const upperRisk = {5:['34.8%','27.2%'], 10:['51.0%','38.3%'], 20:['56.1%','38.3%']};
   let profiles = SyntheticProfiles.preset(10), plan = null, receipt = null, pending = null, nextId = 20;
   let balances = new Map(), quickDays = 3;
   const existing = id => balances.get(id) || 0;

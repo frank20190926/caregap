@@ -105,32 +105,32 @@
     <p class="fine">All profiles are synthetic. Other model inputs are visible example codes from the historical data dictionary. Breed 1 follows species and gender updates with group quantity. The starting sterilization value is set from example age and can be edited independently. Predicted care-days are capped at 30; no multiplier is applied to a single profile.</p>
   </section>
   </div>
-  <details class="section evidence" id="evidence"><summary>Model &amp; backtest evidence · Malaysia only</summary><p><b>Step 1 verdict remains AUXILIARY. V2 is one exploratory calibration on the same data.</b></p><p>Historical measured labels: adoption-speed classes. Simulated values: within-class days, portfolio batches, reference reserves and loss. User inputs: profile features, count and daily rate.</p>
+  <details class="section evidence" id="evidence"><summary>Model &amp; backtest evidence · Malaysia only</summary><p><b>Step 1 verdict remains AUXILIARY. V2 is one exploratory calibration on the same data.</b></p><p>Kaggle Official Default CPU Image (Python 3.13 / scikit-learn 1.6.1). Historical measured labels: adoption-speed classes. Simulated values: within-class days, portfolio batches, reference reserves and loss. User inputs: profile features, count and daily rate.</p>
     <div class="evidence-grid"><div><h3>Where the improvement came from</h3><p class="fine">Original K=10, normalized weighted loss. Share of M0→M4 improvement.</p><div class="metric-list">
       <div><span>M0 · Full 30 days</span><b>0.066803</b><small>baseline</small></div>
-      <div><span>M1 · Fixed shorter reserve</span><b>0.053212</b><small>60.5%</small></div>
-      <div><span>M2 · Species × age table</span><b>0.047460</b><small>25.6%</small></div>
-      <div><span>M3 · Logistic regression</span><b>0.045188</b><small>10.1%</small></div>
-      <div><span>M4 · Gradient boosting</span><b>0.044334</b><small>3.8%</small></div>
-      <div><span>C4 · Shortage-constrained M4</span><b>0.044329</b><small>V2</small></div></div></div>
+      <div><span>M1 · Fixed shorter reserve</span><b>0.053795</b><small>58.2%</small></div>
+      <div><span>M2 · Species × age table</span><b>0.047761</b><small>27.0%</small></div>
+      <div><span>M3 · Logistic regression</span><b>0.045622</b><small>9.6%</small></div>
+      <div><span>M4 · Gradient boosting</span><b>0.044441</b><small>5.3%</small></div>
+      <div><span>C4 · Shortage-constrained M4</span><b>0.044519</b><small>V2</small></div></div></div>
       <div><h3>Exploratory calibration</h3><p class="fine">Main K=10 · 200 rescue accounts / 194 components / 40,000 simulated batches</p>
-      <div class="comparison"><article><h4>C4 · Selected</h4><strong>6.596%</strong><p>Improvement vs M2 [1.379%, 12.165%]<br>vs M1 16.693% [11.170%, 21.885%]<br>Shortage difference −0.510 pp<br>5/5 reshuffles met gates</p></article><article><h4>C3 · Public comparator</h4><strong>4.859%</strong><p>Improvement vs M2 [−1.096%, 10.865%]<br>vs M1 15.144% [9.281%, 20.661%]<br>Shortage difference −0.143 pp<br>1/5 reshuffles met gates</p></article></div>
-      <p>Station-average shortage: M2 18.4475% (7,379/40,000), C4 17.938%, C3 18.305%. C4: 44 high-shortage stations, 35 persistently high across six splits. Excluding the ten largest by animal count: C4 improved 6.172% vs M2 [0.806%, 11.770%].</p></div></div>
-      <h3>Exact validated profile counts</h3><div class="tier-list"><div><b>5</b><span>1.296</span></div><div><b>10</b><span>1.200</span></div><div><b>20</b><span>1.170</span></div></div><p>Malaysia only. K=5 also passed separate small-station and transfer checks. The browser uses unscaled probabilities (T = 1) after a full-data refit. The deployment multipliers average five fold-specific estimates; these averages have no separate backtest. No interpolation. Same-group animals are assumed to remain until the final adoption, possibly overstating care days. Real costs, future cohorts, correlated demand and days beyond 30 remain unverified.</p>
+      <div class="comparison"><article><h4>C4 · Selected</h4><strong>6.787%</strong><p>Improvement vs M2 [1.734%, 12.433%]<br>vs M1 17.243% [11.793%, 22.686%]<br>Shortage difference −1.280 pp<br>5/5 reshuffles met gates</p></article><article><h4>C3 · Public comparator</h4><strong>4.207%</strong><p>Improvement vs M2 [−2.309%, 10.589%]<br>vs M1 14.952% [8.760%, 20.650%]<br>Shortage difference −1.200 pp<br>0/5 reshuffles met gates</p></article></div>
+      <p>Station-average shortage: M2 18.7800% (7,512/40,000), C4 17.500%, C3 17.580%. C4: 45 high-shortage stations, 35 persistently high across six splits. Excluding the ten largest by animal count: C4 improved 6.359% vs M2 [1.105%, 12.008%].</p></div></div>
+      <h3>Exact validated profile counts</h3><div class="tier-list"><div><b>5</b><span>1.300</span></div><div><b>10</b><span>1.202</span></div><div><b>20</b><span>1.176</span></div></div><p>Malaysia only. K=5 also passed separate small-station and transfer checks. The browser uses unscaled probabilities (T = 1) after a full-data refit. The deployment multipliers average five fold-specific estimates; these averages have no separate backtest. No interpolation. Same-group animals are assumed to remain until the final adoption, possibly overstating care days. Real costs, future cohorts, correlated demand and days beyond 30 remain unverified.</p>
       <p><strong>Do not remove real animals just to match a tested portfolio size (5, 10, or 20).</strong></p>
       <h3>Longest-wait scenarios</h3>
       <table class="upper-table"><thead><tr><th>Profiles</th><th>Shortage</th><th>Higher loss vs M0</th></tr></thead><tbody>
-      <tr><td>5</td><td>35.246%</td><td>27.047%</td></tr>
-      <tr><td>10</td><td>50.610%</td><td>39.678%</td></tr>
-      <tr><td>20</td><td>57.835%</td><td>44.035%</td></tr>
+      <tr><td>5</td><td>34.763%</td><td>27.236%</td></tr>
+      <tr><td>10</td><td>51.043%</td><td>38.267%</td></tr>
+      <tr><td>20</td><td>56.129%</td><td>38.333%</td></tr>
       </tbody></table>
-      <p>All three upper scenarios favor the full 30 days. C3 at K=10: 50.328% shortage and 38.856% higher loss. Simulated weighted loss has no direct cash interpretation.</p>
+      <p>All three upper scenarios favor the full 30 days. C3 at K=10: 49.145% shortage and 36.869% higher loss. Simulated weighted loss has no direct cash interpretation.</p>
       <h3>Where the reference falls short</h3>
       <div class="disclosures">
-        <p>Among 125 of 200 accounts averaging &lt;1.5 animals per listing over each account’s historical records, C4 shortage was +1.664pp vs M2 [−1.692, 4.488]. The 44 accounts averaging 1.5 to &lt;2 showed −1.170pp [−4.409, 1.819]; the 31 averaging ≥2 showed −8.339pp [−14.226, −2.645]. The overall result hides this uneven effect.</p>
-        <p>C4 had 44 accounts with shortage in ≥30% of batches, and 35 persistently high across six splits. M2 had 44 and 41, respectively; M4 had 51 and 38. These descriptive counts do not establish significance or identify which new accounts are at risk.</p>
-        <p>C3 passed all three K=5 checks, but its K=10 and K=20 loss improvement intervals vs M2 cross zero. The C4 vs C3 main loss improvement of 1.8% [−1.1%, 4.8%] was inconclusive. C4 passed selection criteria at all three tested counts; this is not evidence of significant superiority.</p>
-        <p>K=20 involved 85 accounts and 83 linked groups. C4 shortage difference vs M2 was +0.729pp with an interval reaching +5.282pp; its 15.184% loss improvement is supplementary. The five reshuffles reused the same data. The deployed five-fold means were not separately backtested.</p>
+        <p>Among 125 of 200 accounts averaging &lt;1.5 animals per listing over each account’s historical records, C4 shortage was +0.812pp vs M2 [−2.661, 3.738]. The 44 accounts averaging 1.5 to &lt;2 showed −1.716pp [−4.932, 1.239]; the 31 averaging ≥2 showed −9.097pp [−15.339, −2.903]. The overall result hides this uneven effect.</p>
+        <p>C4 had 45 accounts with shortage in ≥30% of batches, and 35 persistently high across six splits. M2 had 46 and 42, respectively; M4 had 50 and 38. These descriptive counts do not establish significance or identify which new accounts are at risk.</p>
+        <p>C3 passed the overall K=5 and transfer checks, but failed the separate small-station check. Its K=10 loss improvement interval vs M2 crosses zero; K=20 passed. The C4 vs C3 main loss improvement of 2.7% [−0.6%, 6.4%] was inconclusive. C4 passed selection criteria at all three tested counts; this is not evidence of significant superiority.</p>
+        <p>K=20 involved 85 accounts and 83 linked groups. C4 shortage difference vs M2 was −0.888pp with an interval reaching +3.595pp; its 18.478% loss improvement is supplementary. The five reshuffles reused the same data. The deployed five-fold means were not separately backtested.</p>
       </div>
   </details>
   <div role="status" id="toast" hidden></div>

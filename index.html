@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>CareGap | Fund 30 days of care</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model/local.js"></script>
+<script defer src="model/validated_sizes.js"></script>
+<script defer src="js/inference.js"></script>
+<script defer src="js/portfolio.js"></script>
+<script defer src="js/presets.js"></script>
+<script defer src="js/portraits.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap mast"><a class="brand" href="#top"><svg viewBox="0 0 40 40" width="36" height="36" fill="#ffcb8f" aria-hidden="true"><circle cx="6" cy="18" r="4"/><circle cx="15" cy="10" r="4.5"/><circle cx="26" cy="10" r="4.5"/><circle cx="34" cy="18" r="4"/><path d="M10 32Q5 27 14 20Q20 14 26 20Q36 28 30 33Q27 36 20 33Q13 36 10 32"/></svg>CareGap</a><span class="local">Public sandbox</span>
+<nav aria-label="Choose a view"><button id="donor-view" aria-pressed="true">Donor View</button><button id="manager-view" aria-pressed="false">Shelter Manager View</button></nav></div></header>
+<main class="wrap" id="top">
+  <section id="donor">
+    <div class="intro"><h1>Give a few days of care.</h1><p class="lead" id="donor-intro"></p></div>
+    <div id="waiting" hidden><span id="thanks"></span><button id="review">Review adoption</button><button id="undo">Undo pledge</button></div>
+    <div id="cards"></div>
+    <p class="fine" id="donor-note">Care costs come first. At adoption, only surplus funds qualify for a refund or an authorized transfer. Share links open a synthetic listing without balances.</p>
+  </section>
+  <div id="manager" hidden>
+  <section class="intro">
+    <h1>Fund every animal’s first 30 days.</h1>
+    <p class="lead">Set the full care reserve. See what adoption history suggests. Let donors back one animal’s care.</p>
+  </section>
+  <section aria-label="Portfolio settings" class="settings">
+    <div class="preset" role="group" aria-labelledby="preset-title"><span class="field-title" id="preset-title">New scenario · resets pledges</span><div class="preset-buttons" id="presets"><button data-k="3">3 profiles</button><button data-k="5">5 profiles</button><button data-k="10" aria-pressed="true">10 profiles</button><button data-k="20">20 profiles</button></div></div>
+    <label>Region<select id="region"><option>Malaysia</option><option>Other Region</option></select></label>
+    <label>Daily cost per animal (MYR)<input id="rate" type="number" min="0" max="99999.99" step=".01" value="12.00"></label>
+  </section>
+  <section class="reserve" aria-label="Full reserve">
+    <div class="reserve-top">
+      <div><h2>Open listings · 30-day goal</h2><div class="hero-amount"><span>MYR</span> <strong id="full-money">—</strong></div>
+      <div class="hero-days"><strong id="full-days">—</strong> animal-days for <span id="counts"></span></div></div>
+      <a class="cta" href="#ledger">Pledges & settlement</a>
+    </div>
+    <div class="split-bar" aria-hidden="true"><div id="ref-bar"></div><div id="flex-bar"></div></div>
+    <p class="strip-note">30 blocks = 30 care-days per animal, averaged across the portfolio.</p>
+    <div class="split">
+      <div><span class="key"><i></i>History-based reserve reference</span><strong id="ref-money">—</strong><span id="ref-days">—</span><small id="ref-source"></small></div>
+      <div><span class="key flexible"><i></i>Flexible portion</span><strong id="flex-money">—</strong><span id="flex-days">—</span><small>Stays reserved until a manager reviews it</small></div>
+    </div>
+  </section>
+  <section class="guard" aria-label="Decision controls">
+    <div class="decision"><div class="guard-title"><h2>See the reference split</h2><span id="status" class="status">Full reserve</span></div>
+      <p id="reason" role="status"></p>
+      <label class="check"><input id="confirm" type="checkbox"><span>I can replace these funds at short notice, and acknowledge that the reference can fall short.</span></label>
+      <label class="check"><input id="upper" type="checkbox"><span>Plan for the longest waits</span></label></div>
+    <div class="risk"><h3 id="risk-title">If waits run long</h3><div id="risk-figures"><div><strong id="risk-short">—</strong><small>of simulated batches fall short</small></div><div><strong id="risk-loss">—</strong><small>higher loss than the full reserve</small></div></div><p id="upper-note"></p></div>
+  </section>
+  <section class="timeline"><h2>Manager review</h2><div><b>Day 7</b><span>Count who is still in care.</span></div><div><b>Day 14</b><span>A manager decides on the flexible portion.</span></div><p>Proposed routine, not yet field-tested.</p></section>
+  <section class="section" id="ledger">
+    <div class="section-head"><div><h2>Pledge animal-days</h2><p>Sandbox only · choose one listing and see the money flow.</p></div></div>
+    <div class="funding" aria-label="Portfolio fundraising milestones">
+      <div class="funding-head"><h3>Portfolio funding progress</h3><strong id="funded-money">MYR 0.00</strong></div>
+      <div class="progress-track" aria-hidden="true"><div id="funded-bar"></div></div>
+      <div class="milestones"><div><span>Day 7 · First week</span><strong id="week"></strong></div><div><span>Day 14 · Two weeks</span><strong id="fortnight"></strong></div><div><span>Full care goal</span><strong id="goal-amount"></strong></div></div>
+      <p class="fine" id="funding-note"></p>
+    </div>
+    <div class="ledger-layout">
+      <form id="ledger-form">
+        <label>Choose a listing<select id="ledger-profile"></select></label>
+        <p id="ledger-cap" class="fine"></p>
+        <label>Existing pledges for this listing (MYR)<input id="source-existing" type="number" min="0" step=".01" required value="0.00"></label>
+        <div><span class="field-title">Choose animal-days</span><div class="pledge-quick" id="quick">
+          <button type="button" data-days="1">1 animal-day<span></span></button>
+          <button type="button" data-days="3" aria-pressed="true">3 animal-days<span></span></button>
+          <button type="button" data-days="7">7 animal-days<span></span></button>
+        </div></div>
+        <label>Sandbox pledge (MYR)<input id="pledge" type="number" min="0" step=".01" required></label>
+        <button type="submit" id="pledge-action" class="primary">Record sandbox pledge</button>
+        <p class="fine">Existing funds cover actual care first. Prior surplus returns separately. Only surplus from this pledge can move or be refunded, in integer sen.</p>
+        <fieldset class="settlement-fields" id="settlement-fields" disabled>
+          <legend>At adoption · simulated settlement</legend>
+          <label>Completion day (0–30)<input id="day" type="number" min="0" max="30" step="1" value="12" required></label>
+          <label>Unused pledge<select id="policy"><option value="refund">Refund donor</option><option value="roll">Transfer to another profile, refund excess</option></select></label>
+          <div id="target-fields" hidden>
+            <label>Transfer target<select id="target"></select></label>
+            <label>Target's existing pledges (MYR)<input id="target-existing" type="number" min="0" step=".01" value="0.00" required></label>
+            <p class="fine" id="target-room"></p>
+          </div>
+          <button type="button" id="settle-action">Replay adoption settlement</button>
+          <button type="button" id="cancel-pledge">Cancel sandbox pledge</button>
+        </fieldset>
+        <p class="fine">Existing amounts plus settled receipts count toward local scenario funding. Adding a profile preserves funding. A preset starts a new scenario. Reloading clears the sandbox.</p>
+        <div class="payment-note"><h3>How funds would reach care</h3><p class="fine">Individual donors pledge animal-days, capped at 30 days per listing. In a proposed live version, a licensed payment provider would pay verified registered organizations directly. Rescuer verification, fraud checks and rate limits are needed before launch. Payments, payouts, refunds and transfers are simulated here. No payment details are collected.</p></div>
+      </form>
+      <div class="receipt" id="receipt" aria-live="polite">
+        <h3>Sandbox receipt</h3><p id="ledger-note">Choose an open listing and record a pledge.</p>
+        <div id="receipt-content" hidden><div class="receipt-totals" id="receipt-totals"></div><div id="event-list"></div><p id="ledger-balance"></p><div class="exports"><button id="json-export">Export JSON</button><button id="csv-export">Export CSV</button></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="profiles">
+    <div class="section-head"><div><h2>Animal profiles</h2><p>Edit six model inputs. Each listing counts as one profile.</p></div><button id="add">Add profile</button></div>
+    <p class="fine">Do not remove real animals just to match a tested portfolio size (5, 10, or 20).</p>
+    <div class="profile-list" id="profile-list"></div>
+    <p class="fine">All profiles are synthetic. Other model inputs are visible example codes from the historical data dictionary. Breed 1 follows species and gender updates with group quantity. The starting sterilization value is set from example age and can be edited independently. Predicted care-days are capped at 30; no multiplier is applied to a single profile.</p>
+  </section>
+  </div>
+  <details class="section evidence" id="evidence"><summary>Model &amp; backtest evidence · Malaysia only</summary><p><b>Step 1 verdict remains AUXILIARY. V2 is one exploratory calibration on the same data.</b></p><p>Historical measured labels: adoption-speed classes. Simulated values: within-class days, portfolio batches, reference reserves and loss. User inputs: profile features, count and daily rate.</p>
+    <div class="evidence-grid"><div><h3>Where the improvement came from</h3><p class="fine">Original K=10, normalized weighted loss. Share of M0→M4 improvement.</p><div class="metric-list">
+      <div><span>M0 · Full 30 days</span><b>0.066803</b><small>baseline</small></div>
+      <div><span>M1 · Fixed shorter reserve</span><b>0.053212</b><small>60.5%</small></div>
+      <div><span>M2 · Species × age table</span><b>0.047460</b><small>25.6%</small></div>
+      <div><span>M3 · Logistic regression</span><b>0.045188</b><small>10.1%</small></div>
+      <div><span>M4 · Gradient boosting</span><b>0.044334</b><small>3.8%</small></div>
+      <div><span>C4 · Shortage-constrained M4</span><b>0.044329</b><small>V2</small></div></div></div>
+      <div><h3>Exploratory calibration</h3><p class="fine">Main K=10 · 200 rescue accounts / 194 components / 40,000 simulated batches</p>
+      <div class="comparison"><article><h4>C4 · Selected</h4><strong>6.596%</strong><p>Improvement vs M2 [1.379%, 12.165%]<br>vs M1 16.693% [11.170%, 21.885%]<br>Shortage difference −0.510 pp<br>5/5 reshuffles met gates</p></article><article><h4>C3 · Public comparator</h4><strong>4.859%</strong><p>Improvement vs M2 [−1.096%, 10.865%]<br>vs M1 15.144% [9.281%, 20.661%]<br>Shortage difference −0.143 pp<br>1/5 reshuffles met gates</p></article></div>
+      <p>Station-average shortage: M2 18.4475% (7,379/40,000), C4 17.938%, C3 18.305%. C4: 44 high-shortage stations, 35 persistently high across six splits. Excluding the ten largest by animal count: C4 improved 6.172% vs M2 [0.806%, 11.770%].</p></div></div>
+      <h3>Exact validated profile counts</h3><div class="tier-list"><div><b>5</b><span>1.296</span></div><div><b>10</b><span>1.200</span></div><div><b>20</b><span>1.170</span></div></div><p>Malaysia only. K=5 also passed separate small-station and transfer checks. The browser uses unscaled probabilities (T = 1) after a full-data refit. The deployment multipliers average five fold-specific estimates; these averages have no separate backtest. No interpolation. Same-group animals are assumed to remain until the final adoption, possibly overstating care days. Real costs, future cohorts, correlated demand and days beyond 30 remain unverified.</p>
+      <p><strong>Do not remove real animals just to match a tested portfolio size (5, 10, or 20).</strong></p>
+      <h3>Longest-wait scenarios</h3>
+      <table class="upper-table"><thead><tr><th>Profiles</th><th>Shortage</th><th>Higher loss vs M0</th></tr></thead><tbody>
+      <tr><td>5</td><td>35.246%</td><td>27.047%</td></tr>
+      <tr><td>10</td><td>50.610%</td><td>39.678%</td></tr>
+      <tr><td>20</td><td>57.835%</td><td>44.035%</td></tr>
+      </tbody></table>
+      <p>All three upper scenarios favor the full 30 days. C3 at K=10: 50.328% shortage and 38.856% higher loss. Simulated weighted loss has no direct cash interpretation.</p>
+      <h3>Where the reference falls short</h3>
+      <div class="disclosures">
+        <p>Among 125 of 200 accounts averaging &lt;1.5 animals per listing over each account’s historical records, C4 shortage was +1.664pp vs M2 [−1.692, 4.488]. The 44 accounts averaging 1.5 to &lt;2 showed −1.170pp [−4.409, 1.819]; the 31 averaging ≥2 showed −8.339pp [−14.226, −2.645]. The overall result hides this uneven effect.</p>
+        <p>C4 had 44 accounts with shortage in ≥30% of batches, and 35 persistently high across six splits. M2 had 44 and 41, respectively; M4 had 51 and 38. These descriptive counts do not establish significance or identify which new accounts are at risk.</p>
+        <p>C3 passed all three K=5 checks, but its K=10 and K=20 loss improvement intervals vs M2 cross zero. The C4 vs C3 main loss improvement of 1.8% [−1.1%, 4.8%] was inconclusive. C4 passed selection criteria at all three tested counts; this is not evidence of significant superiority.</p>
+        <p>K=20 involved 85 accounts and 83 linked groups. C4 shortage difference vs M2 was +0.729pp with an interval reaching +5.282pp; its 15.184% loss improvement is supplementary. The five reshuffles reused the same data. The deployed five-fold means were not separately backtested.</p>
+      </div>
+  </details>
+  <div role="status" id="toast" hidden></div>
+</main>
+<footer class="wrap">CareGap V2 · Public sandbox · No real donations or payment processing</footer>
+</body>
+</html>
